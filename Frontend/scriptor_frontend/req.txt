@@ -1,0 +1,169 @@
+Scripter Contract Management Platform - Requirements Specification
+
+Overview
+
+Scripter is a comprehensive contract lifecycle management platform designed specifically for small to mid-sized professional services firms. The platform centralizes contract storage, automates critical tracking processes, and ensures no renewals or obligations are missed.
+
+Core Functionality
+
+- Contract Repository: Upload, store, and organize all contracts in a centralized, searchable database with metadata tracking
+- Review Workflow: Structured review process with assignable reviewers, ordered or simultaneous review flows, and deadline management  
+- Renewal Management: Automated alerts and tracking for contract renewals with configurable reminder schedules (90, 60, 30, 7 days)
+- Obligation Tracking: Monitor SLAs, compliance requirements, and key deliverables to prevent missed deadlines
+- Dashboard Analytics: Real-time insights on contract status, pending reviews, expiring agreements, and team activity
+- Team Collaboration: Role-based access controls, assignment workflows, and integrated notification system
+
+Key Features
+- Advanced search and filtering across all contract data
+- Custom field management for organization-specific requirements  
+- Calendar integration for deadline visualization
+- Comprehensive reporting and analytics
+- Company branding and customization options
+- Email notifications and renewal reminders
+
+The platform replaces fragmented processes using SharePoint folders and email chains with a unified, professional contract management solution priced at $79/month for teams up to 5 members.
+
+Available Routes/Pages
+
+- / - Contract Upload Interface
+- /dashboard - Main dashboard with statistics and quick actions
+- /list-view - Contracts table with search and filtering
+- /contract-view - Individual contract details and document viewer
+- /contract-review - Review interface with commenting and approval workflow
+- /reviews - Review management and pending reviews list
+- /calendar - Calendar view of contract dates and deadlines
+- /search - Advanced search across all contracts
+- /reports - Reporting and analytics
+- /team - Team management and user roles
+- /settings - Application configuration and company settings
+- /home - Landing page with product overview and pricing
+
+/home Route Functionality
+
+The /home page serves as the marketing landing page. Users see the product value proposition, pricing details ($79/month for up to 5 team members), and key features overview. All "Get Started" and "Sign Up" buttons redirect users directly to a Stripe checkout page for immediate payment processing. After successful payment completion in Stripe, users are redirected back to create their account password for future logins.
+
+/dashboard Route Functionality
+
+Dashboard displays key statistics at a glance: renewals due soon, pending reviews, active contracts, and contracts expiring in 30 days. Features an "Upload Contract" button for quick access, contract status breakdown chart, recent activity feed, and right sidebar with quick filters and recent contracts list for easy navigation.
+
+Each "View All" button has different functionality: "Renewals Due Soon" opens a modal box listing all renewable contracts coming up for renewal in the next 30 days with view links for each contract, "Expiring in 30 Days" opens a modal box listing all one-time contracts expiring in the next 30 days with view links, "Pending Reviews" redirects to Reviews page, and "Active Contracts" redirects to Contracts page with active status filter. "My Contracts" redirects to Contracts page with current user selected as Owner, "Awaiting My Review" redirects to Reviews page, and clicking any recent contract opens that specific contract's view page.
+
+Contracts Page (/list-view) Functionality
+
+The Contracts page displays all contracts in a table format. The page header contains an "Export CSV" button for downloading contract data and an "Upload Contract" button for adding new agreements.
+
+Users can filter the contract list through multiple dropdown menus. These include contract status (Draft, Under Review, Approved, Expired, Declined), department assignments (IT, Legal, Operations, HR), vendor relationships, contract types (MSA, NDA, License), individual contract owners, and effective date ranges (last month to twelve months). A "Clear Filters" button resets all filter selections.
+
+The table displays contracts with sortable columns indicated by chevron icons. Contract names link directly to individual contract view pages. Each row includes a download button for retrieving the original uploaded file. Pagination controls at the bottom allow users to adjust items per page (10, 25, or 50) and navigate between result pages.
+
+Contract View Page (/contract-view) Functionality
+
+The Contract View page provides a comprehensive interface for examining individual contracts in detail. The page features a dual-panel layout with document viewing on the left and contract details on the right.
+
+The header contains action buttons for editing, downloading, sharing, renewing contracts, and recording SLA breaches. The document viewer panel includes PDF navigation controls with zoom, fit-to-width options, page navigation, and read-only document display. The contract header displays the contract name, approval status badge, and quick action buttons.
+
+The right sidebar contains multiple information cards: Contract Information showing vendor, owner, type, dates, value, and payment terms; Review Status displaying completion timeline with reviewer approvals and dates; Attachments section listing downloadable related documents; Related Contracts showing parent-child contract relationships; SLA Breaches tracking with incident details, dates, and reporting users; and Recent Activity feed showing contract history and updates.
+
+Interactive features include renewal dialog for extending contract dates with status indicators, SLA breach recording form for documenting service level violations, and attachment management for related documents. All contract actions are tracked in the activity feed for audit purposes.
+
+Reviews Page (/reviews) Functionality
+
+The Reviews page displays all contracts awaiting user review and approval in a centralized table format. The page header shows the total count of pending reviews with descriptive text indicating contracts requiring attention.
+
+The table presents contracts with sortable columns including contract name (linking to review interface), contract type with color-coded badges (NDA in blue, Service Agreement in green, Software License in purple), submitting user, department assignment, and review deadline dates. Urgent deadlines within 3 days are highlighted in red text to draw attention to time-sensitive reviews.
+
+Each contract row includes a download button for accessing the original contract document. Contract names link directly to the dedicated review interface where users can examine documents and provide approval decisions. The interface prioritizes deadline visibility to ensure timely review completion and maintains workflow efficiency for review teams.
+
+Contract Review Page (/contract-review) Functionality
+
+The Contract Review page provides a comprehensive interface for examining and approving contracts through a collaborative review workflow. The page features a dual-panel layout with document viewing on the left and review tools on the right.
+
+The header displays contract information including name, assigned reviewer, due date with urgency indicators, and current status badge. The document viewer includes PDF navigation controls (zoom, fit-to-width, page navigation) and displays the full contract content with interactive comment pins overlaid on specific document sections for precise feedback placement.
+
+The right sidebar contains review action buttons (Approve, Flag Issue, Decline Contract with confirmation dialog), active comments thread showing numbered pins with author details and timestamps, reply functionality for comment discussions, and resolution tracking. Additional features include new comment creation with document pin association, review summary statistics, other reviewer status tracking, and document actions for downloading, printing, and sharing review links.
+
+The commenting system allows reviewers to place numbered pins at specific document locations, creating threaded discussions with replies and resolution status. All review actions and comments are tracked with timestamps and author attribution for comprehensive audit trails and collaborative decision-making workflows.
+
+Settings Page (/settings) Functionality
+
+The Settings page provides comprehensive configuration management through a sidebar navigation interface with multiple sections. The left sidebar contains navigation options for Company Profile, Renewal Reminders, Custom Fields, and Billing & Subscription management.
+
+The Company Profile section allows editing of company information including name, industry classification, company size, time zone, contact details, and address information. All company data is organized in a structured form layout with proper field validation and default value handling.
+
+The Renewal Reminders section configures automated email notification schedules for internal business owners about upcoming contract renewals. Users can enable notifications at 90, 60, 30, and 7 days before expiration dates, ensuring timely renewal processing and preventing contract lapses through proactive communication.
+
+The Custom Fields section manages organization-specific contract metadata fields beyond standard fields. Users can view currently active custom fields (Vendor/Counterparty, Contract Type, Department, Net Payment Terms) and edit field configurations to match their specific business requirements and contract tracking needs.
+
+The Billing & Subscription section integrates with Stripe for payment management, providing direct access to the billing portal for subscription changes, payment method updates, and invoice history. All settings changes are automatically saved with visual confirmation indicators and manual save options for batch updates.
+
+Calendar Page (/calendar) Functionality
+
+The Calendar page provides a visual timeline interface for contract-related dates and deadlines using a traditional month-view calendar layout. The page features navigation controls for month traversal, view switching between Month and Week views, and filtering options for "All Contracts" or "My Contracts" to personalize the display.
+
+The main calendar grid displays contract events with color-coded visual indicators: red for renewal due dates, orange for contract expiry dates, blue for renewal reminders, and yellow for review deadlines. Each calendar cell can display up to two events with truncated titles, showing additional event counts when more than two events exist on a single day.
+
+Interactive features include clickable event items that trigger detailed popovers showing event type, contract name, date, and contract value when applicable. The popover includes action buttons for viewing contract details and closing the overlay. Navigation controls allow users to move between months, return to the current date with a "Today" button, and switch between different calendar views.
+
+The right sidebar contains an upcoming events list showing the next 30 days of contract activities with event type icons, dates, titles, and values. An event legend explains the color coding and icon system used throughout the calendar interface. All events are clickable and link to their respective contract details for immediate access to full contract information and actions.
+
+Search Page (/search) Functionality
+
+The Search page provides comprehensive contract discovery through advanced search capabilities with extensive filtering options. The interface features a two-panel layout with filter controls in the left sidebar and search results in the main content area.
+
+The search functionality operates on both contract metadata and document content through OCR-processed PDF documents stored in the backend. When users search for terms, the system queries both structured contract data (names, vendors, departments) and the OCR'd text content of uploaded PDF documents, enabling full-text search across all contract language, clauses, and terms.
+
+The left sidebar contains multiple filter categories including saved searches with query shortcuts, contract status filters (Active, Draft, Under Review, Declined, Expired), department assignments, contract types (MSA, Software License, Order Form, NDA), value ranges, custom date ranges with quick selection options, and vendor filtering with search capability.
+
+The main search interface displays results with highlighted matching terms, contract metadata summaries, and preview text snippets from document content. Each result shows contract title, vendor, status badge, department, owner, effective dates, renewal dates, contract values, and relevant content previews. Search results include action buttons for viewing contract details and downloading original documents.
+
+Additional features include saved search functionality for frequently used queries, active filter display with removal options, export capabilities for search results, and pagination controls for large result sets. The search system maintains search history and provides query suggestions based on previous searches and contract content patterns.
+
+Reports Page (/reports) Functionality
+
+The Reports page provides comprehensive analytics and insights through visual dashboards and key performance indicators. The interface features a time range selector for filtering data across different periods (3, 6, 12 months) and an Export Report button that downloads the current view as a PDF document for sharing and archiving.
+
+The page displays key metrics cards showing Total Active Contracts, Average Contract Value, Renewal Rate, and Review Cycle Time with month-over-month change indicators and trend arrows. Visual analytics include contract value distribution by department through bar charts and contract status breakdown via pie charts with color-coded segments and percentage distributions.
+
+The Renewal Pipeline section presents upcoming renewals organized by time periods (Due in 30 Days, Due in 60 Days, Due in 90 Days) with contract counts and total values. Clicking on any renewal pipeline item opens a modal window displaying the specific contracts for that period, similar to the modal functionality in the dashboard, allowing users to view detailed contract lists and access individual contract pages.
+
+The SLA Performance Summary tracks service level agreement breaches with total counts, recent breach listings, and a "View All" link for comprehensive breach management. Additional sections include performance tracking widgets and interactive charts that provide drill-down capabilities for detailed analysis.
+
+Export functionality generates PDF reports of the current dashboard view, preserving all visible charts, metrics, and data for offline review and stakeholder distribution. The reporting interface adapts to selected time ranges and filters, ensuring exported documents reflect the user's specific analytical focus.
+
+Team Page (/team) Functionality
+
+The Team page provides comprehensive user management and role administration with subscription plan tracking. The interface displays current seat usage and provides tools for inviting new team members, managing existing users, and configuring role-based access controls.
+
+The Admin role provides complete system authority with full access to all contracts and user management capabilities. Admins can view and edit any contract regardless of department or ownership, upload new contracts to the system, edit contract metadata and details, manage all team members and their roles, and configure system-wide settings.
+
+The Reviewer role is designed for users who participate in contract approval workflows. Reviewers can review assigned contracts within their department, add comments and feedback during the review process, approve or reject contracts based on their expertise, and view contracts relevant to their department. However, they cannot upload new contracts, edit contract metadata, or manage other users.
+
+The Viewer role offers read-only access for stakeholders who need contract visibility without editing capabilities. Viewers can view contracts assigned to them or within their department scope, download contract documents for offline review, and receive notifications about contract status changes. They cannot edit any contract information, upload new contracts, or participate in review processes.
+
+The invitation process begins with the "Invite User" dialog where administrators enter the new member's full name, email address, role assignment, and department affiliation. Once submitted, the system sends an email invitation to the specified address with account setup instructions. Invited users appear in the Pending Invitations section until they complete registration, with options to resend invitations or cancel pending invites. The interface tracks invitation dates and provides status monitoring for all outstanding invitations.
+
+Upload Contract Page (/) Functionality
+
+The Upload Contract page serves as the primary entry point for adding new contracts to the system with comprehensive metadata capture and review assignment capabilities. The interface features a drag-and-drop file upload area supporting PDF and DOCX files up to 10MB, with alternative browse functionality for traditional file selection.
+
+The contract details form captures essential metadata through a two-column layout with required fields including contract name, vendor/counterparty, internal business owner, effective date, and review deadline. The system integrates with Settings > Custom Fields Management to populate dropdown options for Contract Type, Department, and Net Payment Terms, ensuring consistency across the organization's contract data structure.
+
+Date configuration includes radio button selection between Renewal Date (default) for renewable contracts requiring renewal action by the specified date, and Expiry Date for one-time contracts that terminate on the specified date. This distinction enables appropriate tracking and notification workflows based on contract type and lifecycle requirements.
+
+Email notification settings, when enabled, trigger automated reminders to internal business owners about upcoming renewals and expiries based on the notification schedule configured in Settings (90, 60, 30, 7 days before the specified date). This ensures proactive contract management and prevents missed renewal deadlines or unexpected contract expirations.
+
+Dynamic dropdown functionality allows users to add new entries directly from the upload interface without navigating to settings. The Vendor/Counterparty field includes intelligent autocomplete with the ability to add new vendors by typing and selecting "Add new: [vendor name]" from the dropdown suggestions. Similarly, the system provides searchable suggestions for business owners and reviewers while allowing inline addition of new entries.
+
+Optional reviewer assignment enables users to build custom review sequences by searching and selecting reviewers from the organization. Once added, reviewers appear as numbered tags that can be reordered using up/down arrow controls, allowing the uploading user to specify the exact review sequence. Review order configuration offers Ordered mode (sequential review in the specified sequence) or Shuffled mode (simultaneous review by all assigned reviewers in random order). Additional optional sections include parent contract linking for hierarchical relationships.
+
+The interface provides three submission options: Cancel to discard changes, Save as Draft for incomplete contracts requiring future completion, and Save to Repository for immediate contract activation. All form data integrates with the custom fields system, automatically updating dropdown options for future uploads based on newly added entries during the upload process.
+
+App Owner Admin Dashboard (/tyler-view) Functionality
+
+The App Owner Admin Dashboard provides a minimal interface for the SaaS application owner to monitor customer companies and their usage patterns. This route is not linked from any other pages and serves as a dedicated admin interface with a unique design separate from the main application styling.
+
+The landing page displays "Scriptor Admin" with a comprehensive list of all companies that have signed up for the service. Each company entry shows essential information including company name, contact email, current plan (Professional), account status (Active), signup date with timestamp, and last login activity. Quick usage metrics are displayed showing total contracts, seat utilization (X/5 seats used), and storage consumption without limits.
+
+Clicking on any company opens a detailed drill-down view with a back navigation button. The individual company dashboard features two main cards: Company Overview displaying company name, current plan, seat usage tracking, and last login timestamp; and Usage Stats showing total contracts, active contracts, monthly uploads, and storage used. The interface maintains real-time data for all metrics and provides the app owner with essential insights into customer engagement and platform utilization.
+
+The dashboard uses a clean, minimal design with gray background and simplified navigation, focusing solely on essential metrics without complex features or settings. This allows the app owner to quickly assess business performance, monitor customer activity levels, and track overall platform usage across all client organizations without interface distractions.
